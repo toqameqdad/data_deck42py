@@ -1,12 +1,28 @@
 from typing import Protocol
-from ex1.factories import HealingCreatureFactory, TransformCreatureFactory
-from ex1.creatures import Sproutling, Bloomelle, Shiftling, Morphagon
+
+from ex1.factories import (
+    HealingCreatureFactory,
+    TransformCreatureFactory,
+)
+from ex1.creatures import (
+    Sproutling,
+    Bloomelle,
+)
+
 
 class Transformable(Protocol):
-    def transform(self) -> str: ...
-    def revert(self) -> str: ...
-    def describe(self) -> str: ...
-    def attack(self) -> str: ...
+    def transform(self) -> str:
+        ...
+
+    def revert(self) -> str:
+        ...
+
+    def describe(self) -> str:
+        ...
+
+    def attack(self) -> str:
+        ...
+
 
 def test_healing(factory: HealingCreatureFactory) -> None:
     print("Testing Creature with healing capability")
@@ -24,19 +40,27 @@ def test_healing(factory: HealingCreatureFactory) -> None:
     print(evolved.attack())
     print(evolved.heal())
 
+
 def test_transform(factory: TransformCreatureFactory) -> None:
     print("Testing Creature with transform capability")
 
     base: Transformable = factory.create_base()
     evolved: Transformable = factory.create_evolved()
 
-    for creature in (base, evolved):
-        print("base:" if creature == base else "evolved:")
-        print(creature.describe())
-        print(creature.attack())
-        print(creature.transform())
-        print(creature.attack())
-        print(creature.revert())
+    print("base:")
+    print(base.describe())
+    print(base.attack())
+    print(base.transform())
+    print(base.attack())
+    print(base.revert())
+
+    print("evolved:")
+    print(evolved.describe())
+    print(evolved.attack())
+    print(evolved.transform())
+    print(evolved.attack())
+    print(evolved.revert())
+
 
 def main() -> None:
     healing_factory = HealingCreatureFactory()
@@ -44,6 +68,7 @@ def main() -> None:
 
     test_healing(healing_factory)
     test_transform(transform_factory)
+
 
 if __name__ == "__main__":
     main()

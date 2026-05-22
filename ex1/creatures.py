@@ -1,5 +1,8 @@
 from ex0.creatures import Creature
-from ex1.capabilities import HealCapability, TransformCapability
+from ex1.capabilities import (
+    HealCapability,
+    TransformCapability,
+)
 
 
 class Sproutling(Creature, HealCapability):
@@ -10,7 +13,10 @@ class Sproutling(Creature, HealCapability):
         return "Sproutling uses Vine Whip!"
 
     def heal(self) -> str:
-        return "Sproutling heals itself for a small amount"
+        return (
+            "Sproutling heals itself "
+            "for a small amount"
+        )
 
 
 class Bloomelle(Creature, HealCapability):
@@ -21,17 +27,23 @@ class Bloomelle(Creature, HealCapability):
         return "Bloomelle uses Petal Dance!"
 
     def heal(self) -> str:
-        return "Bloomelle heals itself and others for a large amount"
+        return (
+            "Bloomelle heals itself and others "
+            "for a large amount"
+        )
 
 
 class Shiftling(Creature, TransformCapability):
     def __init__(self) -> None:
         super().__init__("Shiftling", "Normal")
-        self.transformed: bool = False
+        self.transformed = False
 
     def attack(self) -> str:
         if self.transformed:
-            return "Shiftling performs a boosted strike!"
+            return (
+                "Shiftling performs "
+                "a boosted strike!"
+            )
         return "Shiftling attacks normally."
 
     def transform(self) -> str:
@@ -45,17 +57,26 @@ class Shiftling(Creature, TransformCapability):
 
 class Morphagon(Creature, TransformCapability):
     def __init__(self) -> None:
-        super().__init__("Morphagon", "Normal/Dragon")
-        self.transformed: bool = False
+        super().__init__(
+            "Morphagon",
+            "Normal/Dragon"
+        )
+        self.transformed = False
 
     def attack(self) -> str:
         if self.transformed:
-            return "Morphagon unleashes a devastating morph strike!"
+            return (
+                "Morphagon unleashes "
+                "a devastating morph strike!"
+            )
         return "Morphagon attacks normally."
 
     def transform(self) -> str:
         self.transformed = True
-        return "Morphagon morphs into a dragonic battle form!"
+        return (
+            "Morphagon morphs into "
+            "a dragonic battle form!"
+        )
 
     def revert(self) -> str:
         self.transformed = False

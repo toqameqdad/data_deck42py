@@ -1,12 +1,15 @@
+from abc import ABC, abstractmethod
 from ex0.creatures import Creature, Flameling, Pyrodon, Aquabub, Torragon
 
 
-class CreatureFactory:
+class CreatureFactory(ABC):
+    @abstractmethod
     def create_base(self) -> Creature:
-        raise NotImplementedError
+        ...
 
+    @abstractmethod
     def create_evolved(self) -> Creature:
-        raise NotImplementedError
+        ...
 
 
 class FlameFactory(CreatureFactory):
